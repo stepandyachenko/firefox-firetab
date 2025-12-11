@@ -1,0 +1,25 @@
+{
+  "manifest_version": 2,
+  "name": "FireTab New Tab",
+  "version": "0.1.0",
+  "description": "Custom new tab that provides a clean address bar experience.",
+  "applications": {
+    "gecko": {
+      "id": "firetab-newtab@example.com",
+      "strict_min_version": "91.0"
+    }
+  },
+  "chrome_url_overrides": {
+    "newtab": "newtab/fakenewtab.html"
+  },
+  "icons": {
+    "48": "icons/icon.svg",
+    "96": "icons/icon.svg"
+  },
+  "permissions": [
+    "tabs",
+    "search",
+    "https://suggestqueries.google.com/*"
+  ]
+}
+

@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Tab</title>
+  <link rel="icon" type="image/svg+xml" href="../icons/icon.svg">
+  <link rel="stylesheet" href="newtab.css">
+</head>
+<body>
+  <div class="page">
+    <section class="widget weather-card" id="weather-card">
+      <div class="widget-header">
+        <span class="widget-title">Weather</span>
+      </div>
+      <div class="weather-search">
+        <input id="weather-query" class="weather-input" type="text" placeholder="City or ZIP" />
+        <button id="weather-apply" class="pill-button" type="button">Set</button>
+      </div>
+      <div class="weather-meta">
+        <div class="weather-icon" id="weather-icon">☁️</div>
+        <div class="weather-temp" id="weather-temp">--°</div>
+        <div class="weather-region-label" id="weather-region-label">--</div>
+        <div class="weather-desc" id="weather-desc">Loading...</div>
+      </div>
+    </section>
+
+    <section class="clock-display">
+      <div class="clock-time" id="clock-time">--:--</div>
+      <div class="clock-date" id="clock-date">--</div>
+      <div class="clock-day" id="clock-day">--</div>
+    </section>
+
+    <section class="widget todo-card">
+      <div class="widget-header">
+        <span class="widget-title">To-dos</span>
+        <button id="toggle-completed" class="pill-button" type="button">Show completed</button>
+      </div>
+      <form id="todo-form" class="todo-form" autocomplete="off">
+        <input id="todo-input" class="todo-input" type="text" placeholder="Add a task" />
+        <button type="submit" class="pill-button primary">Add</button>
+      </form>
+      <ul id="todo-list" class="todo-list"></ul>
+      <ul id="completed-list" class="todo-list completed" hidden></ul>
+    </section>
+
+    <main class="card">
+      <div class="search-wrapper">
+        <form id="address-form" class="address-form" autocomplete="off">
+          <div class="input-stack">
+            <input
+              id="address-input"
+              class="address-input"
+              type="text"
+              name="q"
+              placeholder="Search or enter address"
+              spellcheck="false"
+              autofocus
+            />
+          </div>
+          <button type="submit" class="go-button">Go</button>
+        </form>
+        <div class="toggle-row">
+          <label class="toggle" title="Toggle suggestions">
+            <input type="checkbox" id="suggestions-toggle" checked />
+            <span class="slider"></span>
+            <span class="toggle-label">Suggestions</span>
+          </label>
+        </div>
+        <div id="suggestions" class="suggestions" hidden></div>
+      </div>
+    </main>
+
+    <section class="hot-tabs">
+      <div id="hot-tab-list" class="hot-tab-list"></div>
+    </section>
+
+    <div class="hot-actions">
+      <button id="hot-add-button" class="hot-add-button" type="button">+</button>
+      <button id="customize-button" class="hot-customize-button" type="button" title="Customize tab">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zm2.92 1.33h-.85v-.85l8.32-8.32.85.85-8.32 8.32zM20.71 7.04a1.003 1.003 0 000-1.42l-2.34-2.34a1.003 1.003 0 00-1.42 0l-1.83 1.83 3.75 3.75 1.84-1.82z"></path>
+        </svg>
+      </button>
+    </div>
+
+    <div id="hot-modal" class="hot-modal" hidden>
+      <div class="hot-modal-backdrop"></div>
+      <div class="hot-modal-content">
+        <div class="hot-modal-header">
+          <div class="hot-modal-title">Add Hot Tab</div>
+          <button id="hot-modal-close" class="hot-modal-close" type="button">✕</button>
+        </div>
+        <form id="hot-modal-form" class="hot-modal-form" autocomplete="off">
+          <label class="hot-modal-field">
+            <span>URL</span>
+            <input id="hot-modal-url" class="hot-input" type="text" placeholder="https://example.com" required />
+          </label>
+          <label class="hot-modal-field">
+            <span>Icon URL (optional)</span>
+            <input id="hot-modal-icon" class="hot-input" type="text" placeholder="https://example.com/icon.png" />
+          </label>
+          <label class="hot-modal-field">
+            <span>Label (optional)</span>
+            <input id="hot-modal-label" class="hot-input" type="text" placeholder="My site" />
+          </label>
+          <div class="hot-modal-actions">
+            <button type="button" id="hot-modal-cancel" class="pill-button">Cancel</button>
+            <button type="submit" class="pill-button primary">Add</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div id="customize-modal" class="hot-modal" hidden>
+      <div class="hot-modal-backdrop"></div>
+      <div class="hot-modal-content">
+        <div class="hot-modal-header">
+          <div class="hot-modal-title">Customize Tab</div>
+          <button id="customize-close" class="hot-modal-close" type="button">✕</button>
+        </div>
+        <form id="customize-form" class="hot-modal-form" autocomplete="off">
+          <div class="custom-css-section">
+            <div class="custom-css-title">Custom CSS (add/remove as needed)</div>
+            <div id="custom-css-list" class="custom-css-list"></div>
+            <button type="button" id="custom-css-add" class="pill-button">+ Add CSS block</button>
+          </div>
+
+          <div class="hot-modal-actions sticky-actions">
+            <div class="actions-left">
+              <button type="button" id="custom-css-export" class="pill-button">Export CSS</button>
+              <label class="pill-button file-field export-import-label">
+                Import CSS
+                <input id="custom-css-import" class="hot-input file-input" type="file" accept="application/json" />
+              </label>
+            </div>
+            <div class="actions-right">
+              <button type="button" id="customize-cancel" class="pill-button">Cancel</button>
+              <button type="submit" class="pill-button primary">Save</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="newtab.js"></script>
+</body>
+</html>
+
